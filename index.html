@@ -241,7 +241,24 @@
     }
     .card h3 { margin: 8px 0 6px; font-size: 1.06rem; }
     .card p { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
-    .card small { margin-top: auto; color: var(--muted); font-weight: 500; }
+    .card-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card small { color: var(--muted); font-weight: 500; }
+    .card-share {
+      background: #fff5f7;
+      border: 1px solid #eccad3;
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     footer {
       text-align: center;
@@ -374,22 +391,42 @@
       if (!list) return;
       const arr = Array.isArray(posts) && posts.length ? posts : FALLBACK_POSTS;
       list.innerHTML = arr.map((p) => {
-        const id = encodeURIComponent(p.id || "");
+        const rawId = p.id || "";
+        const id = encodeURIComponent(rawId);
         const img = escapeHtml(p.image || "banner.jpg");
         const title = escapeHtml(p.title || "Untitled");
         const excerpt = escapeHtml(p.excerpt || "");
         const date = escapeHtml(p.date || "");
         const cat = escapeHtml(p.category || "News");
+        const articleUrl = new URL(`article.html?id=${id}`, window.location.href).toString();
         return `
           <a class="card" href="article.html?id=${id}">
             <img src="${img}" alt="${title}" loading="lazy" onerror="this.src='Logo.jpeg'" />
             <span class="card-badge">${cat}</span>
             <h3>${title}</h3>
             <p>${excerpt}</p>
-            <small>${date} • ${cat}</small>
+            <div class="card-foot">
+              <small>${date} • ${cat}</small>
+              <button type="button" class="card-share" data-share-url="${escapeHtml(articleUrl)}" data-share-title="${title}">Share</button>
+            </div>
           </a>
         `;
       }).join("");
+
+      list.querySelectorAll(".card-share").forEach((btn) => {
+        btn.addEventListener("click", async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const url = btn.getAttribute("data-share-url") || window.location.href;
+          const title = btn.getAttribute("data-share-title") || document.title;
+          if (navigator.share) {
+            try { await navigator.share({ title, url }); return; } catch (_) {}
+          }
+          if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = "Share"; }, 1500);
+        });
+      });
     }
 
     renderTicker(null);
