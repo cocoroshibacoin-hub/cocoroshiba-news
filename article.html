@@ -3,16 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Article — news.cocoroshiba.com</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Article — CocoroShiba.News</title>
+  <link rel="icon" href="Logo.jpeg" />
+
+  <!-- Google AdSense: ជំនួស ca-pub-XXXXXXXXXXXXXXXX ដោយ Publisher ID ពិតរបស់បង -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+     crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg: #fbf7f4;
+      --surface: #ffffff;
+      --gold: #c79a1e;
+      --ink: #18181b;
+      --muted: #52525b;
+      --border: #eadfd6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .site-header {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+    .nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; }
+    main { max-width: 860px; margin: 0 auto; padding: 26px 18px 56px; }
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 3vw, 2.1rem); color: var(--ink); }
+    .meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 18px; }
+    #post-image {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 20px;
+    }
+    #post-body p { margin: 0 0 14px; }
+    .disclaimer {
+      margin-top: 24px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--gold);
+      background: #fffaf2;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--ink); text-decoration: none; }
+  </style>
 </head>
 <body>
-  <header>
-    <a href="index.html">← news.cocoroshiba.com</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="Logo.jpeg" alt="CocoroShiba logo" class="brand-logo" />
+        <span>← CocoroShiba.News</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="https://cocoroshiba.com" target="_blank" rel="noopener">Main Site</a>
+        <a href="https://x.com/CocoroShibaCoin" target="_blank" rel="noopener">X</a>
+        <a href="https://t.me/RealCocoroShiba" target="_blank" rel="noopener">Telegram</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <article id="article-root">
+    <article>
       <h1 id="post-title">Loading...</h1>
       <p class="meta" id="post-meta"></p>
       <img id="post-image" src="banner.jpg" alt="CocoroShiba News" />
@@ -24,28 +123,36 @@
   </main>
 
   <footer>
-    <p>© 2027 CocoroShiba News. All rights reserved.</p>
+    <p>© 2027 CocoroShiba.News • <a href="privacy.html">Privacy</a> • <a href="disclaimer.html">Disclaimer</a></p>
   </footer>
 
   <script>
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id");
 
-    fetch("posts.json")
-      .then((r) => r.json())
+    fetch("posts.json", { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
       .then((posts) => {
-        const post = posts.find((p) => p.id === id) || posts[0];
-        if (!post) return;
-        document.title = `${post.title} — news.cocoroshiba.com`;
-        document.getElementById("post-title").textContent = post.title;
-        document.getElementById("post-meta").textContent = `${post.date} • ${post.category}`;
+        const post = (Array.isArray(posts) && (posts.find((p) => p.id === id) || posts[0])) || null;
+        if (!post) {
+          document.getElementById("post-title").textContent = "Article not found";
+          return;
+        }
+        document.title = `${post.title} — CocoroShiba.News`;
+        document.getElementById("post-title").textContent = post.title || "Untitled";
+        document.getElementById("post-meta").textContent = `${post.date || ""} • ${post.category || "News"}`;
         const img = document.getElementById("post-image");
         img.src = post.image || "banner.jpg";
-        img.alt = post.title;
-        const body = document.getElementById("post-body");
-        body.innerHTML = (post.paragraphs || [])
-          .map((text) => `<p>${text}</p>`)
+        img.alt = post.title || "CocoroShiba News";
+        document.getElementById("post-body").innerHTML = (post.paragraphs || [])
+          .map((text) => `<p>${String(text)}</p>`)
           .join("");
+      })
+      .catch(() => {
+        document.getElementById("post-title").textContent = "Unable to load article";
       });
   </script>
 </body>
