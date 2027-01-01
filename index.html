@@ -185,8 +185,18 @@
       margin-bottom: 18px;
     }
     .section-head h2 { margin: 0; font-size: 1.3rem; }
-    .social-links { display: flex; gap: 12px; }
+    .social-links { display: flex; align-items: center; gap: 12px; }
     .social-links a { color: var(--muted); text-decoration: none; font-weight: 700; }
+    .share-site-btn {
+      background: #fff5f7;
+      border: 1px solid #eccad3;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
 
     #posts-list {
       display: grid;
@@ -284,6 +294,7 @@
         <div class="social-links">
           <a href="https://x.com/CocoroShibaCoin" target="_blank" rel="noopener">X</a>
           <a href="https://t.me/RealCocoroShiba" target="_blank" rel="noopener">Telegram</a>
+          <button type="button" id="share-site" class="share-site-btn">Share</button>
         </div>
       </div>
       <div id="posts-list">Loading articles...</div>
@@ -402,6 +413,19 @@
         if (navigator.clipboard && addr) navigator.clipboard.writeText(addr).catch(() => {});
         copyBtn.textContent = "Copied";
         setTimeout(() => { copyBtn.textContent = "Copy"; }, 1500);
+      });
+    }
+
+    const shareSiteBtn = document.getElementById("share-site");
+    if (shareSiteBtn) {
+      shareSiteBtn.addEventListener("click", async () => {
+        const url = window.location.href;
+        if (navigator.share) {
+          try { await navigator.share({ title: document.title, url }); return; } catch (_) {}
+        }
+        if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+        shareSiteBtn.textContent = "Copied";
+        setTimeout(() => { shareSiteBtn.textContent = "Share"; }, 1500);
       });
     }
   </script>
