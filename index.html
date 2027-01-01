@@ -176,13 +176,13 @@
 <body>
   <div class="ticker-bar" aria-label="Live crypto prices">
     <div class="ticker-track" id="ticker-track">
-      <span>BTC Loading...</span>
-      <span>ETH Loading...</span>
-      <span>BNB Loading...</span>
-      <span>SOL Loading...</span>
-      <span>DOGE Loading...</span>
-      <span>SHIB Loading...</span>
-      <span>XRP Loading...</span>
+      <span><strong>BTC</strong> Live</span>
+      <span><strong>ETH</strong> Live</span>
+      <span><strong>BNB</strong> Live</span>
+      <span><strong>SOL</strong> Live</span>
+      <span><strong>DOGE</strong> Live</span>
+      <span><strong>SHIB</strong> Live</span>
+      <span><strong>XRP</strong> Live</span>
     </div>
   </div>
 
@@ -240,9 +240,13 @@
         .replace(/"/g, "&quot;");
     }
 
-    fetch("posts.json")
+    const tickerEl = document.getElementById("ticker-track");
+    const fallbackTicker = tickerEl ? tickerEl.innerHTML : "";
+    if (tickerEl && fallbackTicker) tickerEl.innerHTML = fallbackTicker + fallbackTicker;
+
+    fetch("posts.json", { cache: "no-store" })
       .then((res) => {
-        if (!res.ok) throw new Error("Failed to load posts.json");
+        if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
       .then((posts) => {
@@ -270,13 +274,13 @@
           })
           .join("");
       })
-      .catch(() => {
+      .catch((err) => {
         document.getElementById("posts-list").innerHTML =
-          "<p>Unable to load articles right now. Please check posts.json.</p>";
+          `<p>posts.json error: ${escapeHtml(err.message)}. Check posts.json in repo root.</p>`;
       });
 
     fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin,solana,dogecoin,shiba-inu,ripple&vs_currencies=usd&include_24hr_change=true")
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d) => {
         const coins = [
           ["BTC", d.bitcoin],
@@ -297,10 +301,16 @@
             return `<span><strong>${sym}</strong> $${price} <em class="${cls}">${sign} ${Math.abs(chg).toFixed(2)}%</em></span>`;
           })
           .join("");
-        if (html) document.getElementById("ticker-track").innerHTML = html + html;
+        if (html && tickerEl) tickerEl.innerHTML = html + html;
       })
       .catch(() => {});
 
     document.getElementById("copy-contract").addEventListener("click", (e) => {
       const addr = document.getElementById("contract-addr").textContent.trim();
-      navigator.
+      navigator.clipboard?.writeText(addr);
+      e.target.textContent = "Copied";
+      setTimeout(() => { e.target.textContent = "Copy"; }, 1500);
+    });
+  </script>
+</body>
+</html>
