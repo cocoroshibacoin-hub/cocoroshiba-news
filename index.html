@@ -5,201 +5,86 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CocoroShiba News & Web3 Academy | Crypto Guides & Market Updates</title>
     <meta name="description" content="Learn Web3, BNB Chain guides, crypto security tips, and daily blockchain news on CocoroShiba News.">
+    <link rel="icon" type="image/jpeg" href="Logo.jpeg">
     <style>
         :root {
-            --bg-dark: #0a0a0a;
-            --card-bg: #141414;
-            --gold: #f5b942;
-            --gold-hover: #ffd166;
-            --text-white: #f5f5f5;
-            --text-gray: #a0a0a0;
-            --border: #262626;
+            --bg-gradient: linear-gradient(135deg, #fffdf9 0%, #fff0f5 45%, #fde8b2 100%);
+            --card-bg: #ffffff;
+            --gold: #d49b27;
+            --gold-hover: #b88214;
+            --pink: #f48fb1;
+            --text-dark: #222222;
+            --text-gray: #555555;
+            --border: #f2d5dc;
         }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-white);
-            line-height: 1.6;
-        }
-        /* Header & Navbar */
-        header {
-            background-color: rgba(10, 10, 10, 0.95);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .nav-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 1rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .logo {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--gold);
-            text-decoration: none;
-            letter-spacing: 0.5px;
-        }
-        .logo span {
-            color: var(--text-white);
-        }
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 1.5rem;
-        }
-        nav a {
-            color: var(--text-gray);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-        nav a:hover, nav a.active {
-            color: var(--gold);
-        }
-        /* Hero Section */
-        .hero {
-            max-width: 1100px;
-            margin: 2.5rem auto;
-            padding: 3rem 1.5rem;
-            text-align: center;
-            background: linear-gradient(145deg, #161616, #0d0d0d);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-        }
-        .hero h1 {
-            font-size: 2.2rem;
-            margin-bottom: 0.8rem;
-            color: var(--text-white);
-        }
-        .hero h1 span {
-            color: var(--gold);
-        }
-        .hero p {
-            color: var(--text-gray);
-            max-width: 650px;
-            margin: 0 auto 1.5rem;
-            font-size: 1.05rem;
-        }
-        .badge {
-            display: inline-block;
-            padding: 0.3rem 0.8rem;
-            background: rgba(245, 185, 66, 0.12);
-            color: var(--gold);
-            border: 1px solid rgba(245, 185, 66, 0.3);
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-        /* Articles Grid */
-        .container {
-            max-width: 1100px;
-            margin: 0 auto 4rem;
-            padding: 0 1.5rem;
-        }
-        .section-title {
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            border-left: 4px solid var(--gold);
-            padding-left: 0.8rem;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            transition: transform 0.2s, border-color 0.2s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: var(--gold);
-        }
-        .card-tag {
-            font-size: 0.75rem;
-            color: var(--gold);
-            text-transform: uppercase;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-        .card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.7rem;
-            color: var(--text-white);
-        }
-        .card p {
-            color: var(--text-gray);
-            font-size: 0.92rem;
-            margin-bottom: 1.2rem;
-        }
-        .read-more {
-            color: var(--gold);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-        .read-more:hover {
-            color: var(--gold-hover);
-            text-decoration: underline;
-        }
-        /* Footer */
-        footer {
-            background: #050505;
-            border-top: 1px solid var(--border);
-            padding: 2.5rem 1.5rem;
-            text-align: center;
-        }
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        .footer-links a {
-            color: var(--text-gray);
-            text-decoration: none;
-            font-size: 0.9rem;
-        }
-        .footer-links a:hover {
-            color: var(--gold);
-        }
-        .copyright {
-            color: #666;
-            font-size: 0.85rem;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg-gradient); background-attachment: fixed; color: var(--text-dark); line-height: 1.6; }
+        
+        /* Crypto Price Ticker */
+        .ticker-wrap { width: 100%; overflow: hidden; background: #ffffff; border-bottom: 1px solid var(--border); padding: 8px 0; white-space: nowrap; font-size: 0.85rem; font-weight: 600; }
+        .ticker-move { display: inline-block; animation: ticker-scroll 25s linear infinite; }
+        .ticker-wrap:hover .ticker-move { animation-play-state: paused; }
+        .ticker-item { display: inline-block; margin-right: 28px; color: var(--text-dark); }
+        .ticker-symbol { color: var(--gold); font-weight: 800; margin-right: 4px; }
+        .price-up { color: #16a34a; background: #dcfce7; padding: 2px 6px; border-radius: 4px; font-size: 0.78rem; margin-left: 5px; }
+        .price-down { color: #dc2626; background: #fee2e2; padding: 2px 6px; border-radius: 4px; font-size: 0.78rem; margin-left: 5px; }
+        @keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        header { background-color: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+        .nav-container { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 800; color: var(--gold); text-decoration: none; letter-spacing: 0.5px; }
+        .logo img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); }
+        .logo span.dark-text { color: var(--text-dark); }
+        nav ul { list-style: none; display: flex; align-items: center; gap: 1.5rem; }
+        nav a { color: var(--text-gray); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+        nav a:hover, nav a.active { color: var(--gold); }
+        .main-site-btn { border: 1px solid var(--border); padding: 0.35rem 0.85rem; border-radius: 8px; color: var(--text-dark) !important; background: #fff5f8; font-weight: 600; }
+        .main-site-btn:hover { border-color: var(--gold); background: #fde8b2; color: var(--text-dark) !important; }
+        
+        .hero { max-width: 1100px; margin: 2.5rem auto; padding: 3rem 1.5rem; text-align: center; background: linear-gradient(145deg, #ffffff, #fff5f8); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 8px 24px rgba(212, 155, 39, 0.08); }
+        .hero h1 { font-size: 2.2rem; margin-bottom: 0.8rem; color: var(--text-dark); }
+        .hero h1 span { color: var(--gold); }
+        .hero p { color: var(--text-gray); max-width: 650px; margin: 0 auto 1.5rem; font-size: 1.05rem; }
+        .badge { display: inline-block; padding: 0.3rem 0.9rem; background: #fff0f5; color: var(--gold); border: 1px solid rgba(244, 143, 177, 0.6); border-radius: 50px; font-size: 0.82rem; font-weight: 600; margin-bottom: 1rem; }
+        
+        .container { max-width: 1100px; margin: 0 auto 4rem; padding: 0 1.5rem; }
+        .section-title { font-size: 1.5rem; margin-bottom: 1.5rem; border-left: 4px solid var(--gold); padding-left: 0.8rem; color: var(--text-dark); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 16px rgba(244, 143, 177, 0.08); transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+        .card:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 8px 20px rgba(212, 155, 39, 0.15); }
+        .card-tag { font-size: 0.75rem; color: var(--gold); text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem; }
+        .card h3 { font-size: 1.2rem; margin-bottom: 0.7rem; color: var(--text-dark); }
+        .card p { color: var(--text-gray); font-size: 0.92rem; margin-bottom: 1.2rem; }
+        .read-more { color: var(--gold); text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+        .read-more:hover { color: var(--gold-hover); text-decoration: underline; }
+        
+        footer { background: #ffffff; border-top: 1px solid var(--border); padding: 2.5rem 1.5rem; text-align: center; }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1rem; }
+        .footer-links a { color: var(--text-gray); text-decoration: none; font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--gold); }
+        .copyright { color: #888; font-size: 0.85rem; }
     </style>
 </head>
 <body>
 
+    <div class="ticker-wrap">
+        <div class="ticker-move" id="crypto-ticker">
+            <span class="ticker-item">Loading live crypto prices...</span>
+        </div>
+    </div>
+
     <header>
         <div class="nav-container">
-            <a href="index.html" class="logo">CocoroShiba<span>.News</span></a>
+            <a href="index.html" class="logo">
+                <img src="Logo.jpeg" alt="CocoroShiba News Logo">
+                <span>CocoroShiba<span class="dark-text">.News</span></span>
+            </a>
             <nav>
                 <ul>
                     <li><a href="index.html" class="active">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="contact.html">Contact</a></li>
-                    <li><a href="https://cocoroshiba.com" target="_blank">Main Site</a></li>
+                    <li><a href="https://cocoroshiba.com" target="_blank" class="main-site-btn">Main Site &rarr;</a></li>
                 </ul>
             </nav>
         </div>
@@ -253,5 +138,38 @@
         <p class="copyright">&copy; 2027 CocoroShiba News (news.cocoroshiba.com). All rights reserved.</p>
     </footer>
 
+    <script>
+    async function loadCryptoTicker() {
+        try {
+            const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin,solana,dogecoin,shiba-inu,ripple&vs_currencies=usd&include_24hr_change=true');
+            const data = await res.json();
+            const coins = [
+                { id: 'bitcoin', sym: 'BTC' },
+                { id: 'ethereum', sym: 'ETH' },
+                { id: 'binancecoin', sym: 'BNB' },
+                { id: 'solana', sym: 'SOL' },
+                { id: 'dogecoin', sym: 'DOGE' },
+                { id: 'shiba-inu', sym: 'SHIB' },
+                { id: 'ripple', sym: 'XRP' }
+            ];
+            let html = '';
+            coins.forEach(c => {
+                if (!data[c.id]) return;
+                const price = data[c.id].usd;
+                const change = data[c.id].usd_24h_change.toFixed(2);
+                const isUp = change >= 0;
+                const formattedPrice = price < 0.01 ? price.toFixed(6) : price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+                const badgeClass = isUp ? 'price-up' : 'price-down';
+                const arrow = isUp ? '▲' : '▼';
+                html += `<span class="ticker-item"><span class="ticker-symbol">${c.sym}</span> $${formattedPrice}<span class="${badgeClass}">${arrow} ${Math.abs(change)}%</span></span>`;
+            });
+            document.getElementById('crypto-ticker').innerHTML = html + html;
+        } catch (e) {
+            document.getElementById('crypto-ticker').innerHTML = '<span class="ticker-item">BTC • ETH • BNB • SOL • DOGE • SHIB • XRP — Live Market Data</span>';
+        }
+    }
+    loadCryptoTicker();
+    setInterval(loadCryptoTicker, 60000);
+    </script>
 </body>
 </html>
