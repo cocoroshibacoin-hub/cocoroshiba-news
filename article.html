@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article — news.cocoroshiba.com</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <a href="index.html">← news.cocoroshiba.com</a>
+  </header>
+
+  <main>
+    <article id="article-root">
+      <h1 id="post-title">Loading...</h1>
+      <p class="meta" id="post-meta"></p>
+      <img id="post-image" src="banner.jpg" alt="CocoroShiba News" />
+      <div id="post-body"></div>
+      <p class="disclaimer">
+        <strong>Disclaimer:</strong> Informational and educational purposes only—not financial or investment advice.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2027 CocoroShiba News. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    fetch("posts.json")
+      .then((r) => r.json())
+      .then((posts) => {
+        const post = posts.find((p) => p.id === id) || posts[0];
+        if (!post) return;
+        document.title = `${post.title} — news.cocoroshiba.com`;
+        document.getElementById("post-title").textContent = post.title;
+        document.getElementById("post-meta").textContent = `${post.date} • ${post.category}`;
+        const img = document.getElementById("post-image");
+        img.src = post.image || "banner.jpg";
+        img.alt = post.title;
+        const body = document.getElementById("post-body");
+        body.innerHTML = (post.paragraphs || [])
+          .map((text) => `<p>${text}</p>`)
+          .join("");
+      });
+  </script>
+</body>
+</html>
