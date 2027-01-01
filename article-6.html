@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Slippage Tolerance & Sandwich Attacks on DEXs | CocoroShiba News</title>
+    <meta name="description" content="Learn how slippage settings work on decentralized exchanges and how to protect swaps from MEV and sandwich attacks.">
+    <link rel="icon" type="image/jpeg" href="Logo.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1781752283244779"
+         crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fffdf9 0%, #fff0f5 45%, #fde8b2 100%);
+            --card-bg: #ffffff;
+            --gold: #d49b27;
+            --gold-hover: #b88214;
+            --text-dark: #222222;
+            --text-gray: #555555;
+            --border: #f2d5dc;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg-gradient); background-attachment: fixed; color: var(--text-dark); line-height: 1.75; }
+        header { background-color: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+        .nav-container { max-width: 1100px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .logo { display: flex; align-items: center; gap: 14px; font-family: 'Outfit', sans-serif; font-size: 1.75rem; font-weight: 800; text-decoration: none; background: linear-gradient(90deg, #b88214 0%, #f5b942 50%, #e06d8c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .logo img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2.5px solid #f5b942; box-shadow: 0 4px 12px rgba(212, 155, 39, 0.25); }
+        .logo span.dark-text { color: #222222; -webkit-text-fill-color: #222222; }
+        nav ul { list-style: none; display: flex; align-items: center; gap: 1.5rem; }
+        nav a { color: var(--text-gray); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+        nav a:hover { color: var(--gold); }
+        .main-site-btn { border: 1px solid var(--border); padding: 0.4rem 0.9rem; border-radius: 8px; color: var(--text-dark) !important; background: #fff5f8; font-weight: 600; }
+
+        .article-wrap { max-width: 820px; margin: 2.5rem auto 4rem; padding: 2.5rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 8px 24px rgba(212, 155, 39, 0.08); }
+        .back-link { display: inline-block; color: var(--gold); text-decoration: none; font-weight: 700; margin-bottom: 1.2rem; font-size: 0.9rem; }
+        .tag { font-size: 0.78rem; color: var(--gold); text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem; }
+        h1 { font-size: 2rem; line-height: 1.3; margin-bottom: 0.6rem; color: var(--text-dark); }
+        .meta { color: #888; font-size: 0.88rem; margin-bottom: 1.8rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+        h2 { font-size: 1.35rem; margin: 1.8rem 0 0.7rem; color: var(--text-dark); border-left: 4px solid var(--gold); padding-left: 0.7rem; }
+        p { margin-bottom: 1.1rem; color: var(--text-gray); }
+        ul, ol { margin: 0 0 1.2rem 1.5rem; color: var(--text-gray); }
+        li { margin-bottom: 0.5rem; }
+        .tip-box { background: #fff8e7; border: 1px solid #f5d27a; border-left: 4px solid var(--gold); padding: 1rem 1.2rem; border-radius: 8px; margin: 1.5rem 0; color: var(--text-dark); }
+
+        footer { background: #ffffff; border-top: 1px solid var(--border); padding: 2.5rem 1.5rem; text-align: center; }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1rem; }
+        .footer-links a { color: var(--text-gray); text-decoration: none; font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--gold); }
+        .copyright { color: #888; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="Logo.jpeg" alt="CocoroShiba News Logo">
+                <span>CocoroShiba<span class="dark-text">.News</span></span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="https://cocoroshiba.com" target="_blank" class="main-site-btn">Main Site &rarr;</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="article-wrap">
+        <a href="index.html" class="back-link">&larr; Back to All Articles</a>
+        <div class="tag">DeFi Security</div>
+        <h1>Understanding Slippage Tolerance & Sandwich Attacks on DEXs</h1>
+        <div class="meta">Published: January 2027 • 4 min read • By CocoroShiba News Team</div>
+
+        <p>When swapping tokens on a decentralized exchange (DEX), setting the right <strong>slippage tolerance</strong> protects you from failed transactions—and from paying a worse price than you expected.</p>
+
+        <h2>What Is Slippage Tolerance?</h2>
+        <p>Slippage tolerance is the maximum percentage difference you are willing to accept between the quoted price when you submit a swap and the execution price when the block confirms. On volatile pairs or smaller liquidity pools, prices can shift between those two seconds.</p>
+
+        <h2>Why High Slippage Can Cost You</h2>
+        <ul>
+            <li><strong>Sandwich / MEV Bots:</strong> Automated bots can spot pending swaps with overly wide slippage and trade around your order to extract value.</li>
+            <li><strong>Unfavorable Fills:</strong> A 20%–40% slippage setting gives bots room to push your execution price sharply higher.</li>
+            <li><strong>Tax Confusion:</strong> Zero-tax tokens do not require high slippage just to clear transfer fees; check official token terms first.</li>
+        </ul>
+
+        <div class="tip-box">
+            <strong>Practical Rule:</strong> Start with tight slippage on liquid pairs, split large orders into smaller swaps, and verify whether a swap reverts because of price movement or a wrong pool.
+        </div>
+
+        <h2>Quick Checklist Before Swapping</h2>
+        <ol>
+            <li>Confirm the token contract address on BscScan.</li>
+            <li>Check pool liquidity depth relative to your trade size.</li>
+            <li>Set a sensible slippage tolerance and review the minimum received amount.</li>
+        </ol>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="disclaimer.html">Disclaimer</a>
+        </div>
+        <p class="copyright">&copy; 2027 CocoroShiba News (news.cocoroshiba.com). All rights reserved.</p>
+    </footer>
+</body>
+</html>
