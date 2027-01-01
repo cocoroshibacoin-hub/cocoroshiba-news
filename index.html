@@ -1,316 +1,94 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CocoroShiba.News — Learn Crypto Safely</title>
-  <meta name="description" content="Web3 guides, DeFi basics, wallet security, and BNB Chain updates from CocoroShiba.News." />
-  <link rel="icon" href="Logo.jpeg" />
+<script>
+    const FALLBACK_POSTS = [
+      {
+        id: "bscscan-verified-pancakeswap-path",
+        title: "CocoroShiba ($COCOROSHIBA): BscScan Verification & PancakeSwap Graduation Path",
+        date: "2027-01-01",
+        category: "Updates & Verification",
+        image: "banner.jpg",
+        excerpt: "Live BscScan verification, zero paid shills, 0% tax, and what to watch toward PancakeSwap LP burning."
+      },
+      {
+        id: "cocoroshiba-community-2027",
+        title: "CocoroShiba ($COCOROSHIBA): Organic Community Growth on BNB Smart Chain",
+        date: "2027-01-01",
+        category: "BNB Chain & Community",
+        image: "banner.jpg",
+        excerpt: "1B total supply, 0% tax, Four.meme launch overview, and safety checks before interacting."
+      }
+    ];
 
-  <!-- Google AdSense: ជំនួស ca-pub-XXXXXXXXXXXXXXXX ដោយ Publisher ID ពិតរបស់បង -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
-     crossorigin="anonymous"></script>
-
-  <style>
-    :root {
-      --bg: #fbf7f4;
-      --surface: #ffffff;
-      --gold: #c79a1e;
-      --ink: #18181b;
-      --muted: #52525b;
-      --border: #eadfd6;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-    }
-    .ticker-bar {
-      background: #fffdf9;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-      white-space: nowrap;
-      font-size: 0.85rem;
-    }
-    .ticker-track { display: inline-flex; gap: 24px; padding: 8px 16px; }
-    .ticker-track .up { color: #15803d; font-style: normal; }
-    .ticker-track .down { color: #b91c1c; font-style: normal; }
-    .site-header {
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .nav-wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 1.2rem;
-    }
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      flex-shrink: 0;
-    }
-    .brand-dot { color: var(--gold); }
-    .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; }
-    .nav-links a.btn-main {
-      background: #fff5f7;
-      border: 1px solid #f2d5dc;
-      color: var(--ink);
-      padding: 7px 14px;
-      border-radius: 10px;
-    }
-    main { max-width: 1120px; margin: 0 auto; padding: 24px 18px 56px; }
-    .hero-card {
-      background: linear-gradient(135deg, #fff8f8 0%, #fffaf2 55%, #fdf2f6 100%);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 36px 22px;
-      text-align: center;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: #fff0f3;
-      color: #b45309;
-      border: 1px solid #f5d0da;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-    .hero-card h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 3.5vw, 2.5rem); }
-    .hero-card h1 span { color: var(--gold); }
-    .hero-card p { max-width: 660px; margin: 0 auto 18px; color: var(--muted); }
-    .contract-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-    }
-    .contract-pill code { word-break: break-all; }
-    .contract-pill button {
-      background: var(--gold);
-      color: #fff;
-      border: 0;
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .articles-section { margin-top: 32px; }
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-left: 4px solid var(--gold);
-      padding-left: 12px;
-      margin-bottom: 18px;
-    }
-    .section-head h2 { margin: 0; font-size: 1.3rem; }
-    .social-links { display: flex; gap: 12px; }
-    .social-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
-    #posts-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      text-decoration: none;
-      color: var(--ink);
-    }
-    .card img {
-      width: 100%;
-      height: 185px;
-      object-fit: cover;
-      border-radius: 12px;
-      display: block;
-    }
-    .card h3 { margin: 12px 0 6px; font-size: 1.05rem; }
-    .card p { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
-    .card small { margin-top: auto; color: var(--muted); }
-    footer {
-      text-align: center;
-      padding: 20px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    footer a { color: var(--ink); text-decoration: none; }
-  </style>
-</head>
-<body>
-  <div class="ticker-bar" aria-label="Live crypto prices">
-    <div class="ticker-track" id="ticker-track">
-      <span><strong>BTC</strong> Live</span>
-      <span><strong>ETH</strong> Live</span>
-      <span><strong>BNB</strong> Live</span>
-      <span><strong>SOL</strong> Live</span>
-      <span><strong>DOGE</strong> Live</span>
-      <span><strong>SHIB</strong> Live</span>
-      <span><strong>XRP</strong> Live</span>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="nav-wrap">
-      <a class="brand" href="index.html">
-        <img src="Logo.jpeg" alt="CocoroShiba logo" class="brand-logo" />
-        <span>CocoroShiba<span class="brand-dot">.News</span></span>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a class="btn-main" href="https://cocoroshiba.com" target="_blank" rel="noopener">Main Site →</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero-card">
-      <div class="hero-badge">Web3 Education &amp; BNB Chain Insights</div>
-      <h1>Learn Crypto Safely with <span>CocoroShiba News</span></h1>
-      <p>
-        Your simple, reliable hub for Web3 guides, DeFi basics, wallet security, and blockchain updates. Written for beginners and everyday crypto users.
-      </p>
-      <div class="contract-pill">
-        <span>$COCOROSHIBA Contract:</span>
-        <code id="contract-addr">0xe13528fcccc3306d3accfef436236fe780ab4444</code>
-        <button type="button" id="copy-contract">Copy</button>
-      </div>
-    </section>
-
-    <section class="articles-section">
-      <div class="section-head">
-        <h2>Latest Articles &amp; Guides</h2>
-        <div class="social-links">
-          <a href="https://x.com/CocoroShibaCoin" target="_blank" rel="noopener">X</a>
-          <a href="https://t.me/RealCocoroShiba" target="_blank" rel="noopener">Telegram</a>
-        </div>
-      </div>
-      <div id="posts-list">Loading articles...</div>
-    </section>
-  </main>
-
-  <footer>
-    <p>© 2027 CocoroShiba.News • <a href="privacy.html">Privacy</a> • <a href="disclaimer.html">Disclaimer</a></p>
-  </footer>
-
-  <script>
-    function escapeHtml(value) {
-      return String(value || "")
+    function escapeHtml(v) {
+      return String(v || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    const tickerEl = document.getElementById("ticker-track");
-    const fallbackTicker = tickerEl ? tickerEl.innerHTML : "";
-    if (tickerEl && fallbackTicker) tickerEl.innerHTML = fallbackTicker + fallbackTicker;
+    function renderPosts(posts) {
+      const list = document.getElementById("posts-list");
+      if (!list) return;
+      const arr = Array.isArray(posts) && posts.length ? posts : FALLBACK_POSTS;
+      list.innerHTML = arr.map((p) => {
+        const id = encodeURIComponent(p.id || "");
+        const img = escapeHtml(p.image || "banner.jpg");
+        const title = escapeHtml(p.title || "Untitled");
+        const excerpt = escapeHtml(p.excerpt || "");
+        const date = escapeHtml(p.date || "");
+        const cat = escapeHtml(p.category || "News");
+        return `
+          <a class="card" href="article.html?id=${id}">
+            <img src="${img}" alt="${title}" loading="lazy" onerror="this.src='Logo.jpeg'" />
+            <h3>${title}</h3>
+            <p>${excerpt}</p>
+            <small>${date} • ${cat}</small>
+          </a>
+        `;
+      }).join("");
+    }
 
-    fetch("posts.json", { cache: "no-store" })
-      .then((res) => {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .then((posts) => {
-        const list = document.getElementById("posts-list");
-        if (!Array.isArray(posts) || posts.length === 0) {
-          list.innerHTML = "<p>No articles yet.</p>";
-          return;
-        }
-        list.innerHTML = posts
-          .map((post) => {
-            const id = encodeURIComponent(post.id || "");
-            const img = escapeHtml(post.image || "banner.jpg");
-            const title = escapeHtml(post.title || "Untitled");
-            const excerpt = escapeHtml(post.excerpt || "");
-            const date = escapeHtml(post.date || "");
-            const category = escapeHtml(post.category || "News");
-            return `
-              <a class="card" href="article.html?id=${id}">
-                <img src="${img}" alt="${title}" loading="lazy" />
-                <h3>${title}</h3>
-                <p>${excerpt}</p>
-                <small>${date} • ${category}</small>
-              </a>
-            `;
-          })
-          .join("");
-      })
-      .catch((err) => {
-        document.getElementById("posts-list").innerHTML =
-          `<p>posts.json error: ${escapeHtml(err.message)}. Check posts.json in repo root.</p>`;
-      });
+    // បង្ហាញ card ភ្លាម មិនឱ្យជាប់ Loading...
+    renderPosts(FALLBACK_POSTS);
+
+    // ព្យាយាមទាញ posts.json ថ្មីបើមាន
+    fetch("./posts.json?t=" + Date.now())
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => { if (Array.isArray(data) && data.length) renderPosts(data); })
+      .catch(() => {});
+
+    // Ticker fallback + CoinGecko
+    const tickerEl = document.getElementById("ticker-track");
+    const fallbackTicker = "<span><strong>BTC</strong> Live</span><span><strong>ETH</strong> Live</span><span><strong>BNB</strong> Live</span><span><strong>SOL</strong> Live</span><span><strong>DOGE</strong> Live</span><span><strong>SHIB</strong> Live</span><span><strong>XRP</strong> Live</span>";
+    if (tickerEl) tickerEl.innerHTML = fallbackTicker + fallbackTicker;
 
     fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin,solana,dogecoin,shiba-inu,ripple&vs_currencies=usd&include_24hr_change=true")
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
+        if (!d || !tickerEl) return;
         const coins = [
-          ["BTC", d.bitcoin],
-          ["ETH", d.ethereum],
-          ["BNB", d.binancecoin],
-          ["SOL", d.solana],
-          ["DOGE", d.dogecoin],
-          ["SHIB", d["shiba-inu"]],
-          ["XRP", d.ripple]
+          ["BTC", d.bitcoin], ["ETH", d.ethereum], ["BNB", d.binancecoin],
+          ["SOL", d.solana], ["DOGE", d.dogecoin], ["SHIB", d["shiba-inu"]], ["XRP", d.ripple]
         ];
-        const html = coins
-          .filter(([, v]) => v && typeof v.usd === "number")
-          .map(([sym, v]) => {
-            const chg = Number(v.usd_24h_change || 0);
-            const cls = chg >= 0 ? "up" : "down";
-            const sign = chg >= 0 ? "▲" : "▼";
-            const price = v.usd < 0.01 ? v.usd.toFixed(6) : v.usd.toLocaleString(undefined, { maximumFractionDigits: 2 });
-            return `<span><strong>${sym}</strong> $${price} <em class="${cls}">${sign} ${Math.abs(chg).toFixed(2)}%</em></span>`;
-          })
-          .join("");
-        if (html && tickerEl) tickerEl.innerHTML = html + html;
+        const html = coins.filter(([, v]) => v && typeof v.usd === "number").map(([sym, v]) => {
+          const chg = Number(v.usd_24h_change || 0);
+          const cls = chg >= 0 ? "up" : "down";
+          const sign = chg >= 0 ? "▲" : "▼";
+          const price = v.usd < 0.01 ? v.usd.toFixed(6) : v.usd.toLocaleString(undefined, { maximumFractionDigits: 2 });
+          return `<span><strong>${sym}</strong> $${price} <em class="${cls}">${sign} ${Math.abs(chg).toFixed(2)}%</em></span>`;
+        }).join("");
+        if (html) tickerEl.innerHTML = html + html;
       })
       .catch(() => {});
 
-    document.getElementById("copy-contract").addEventListener("click", (e) => {
-      const addr = document.getElementById("contract-addr").textContent.trim();
-      navigator.clipboard?.writeText(addr);
-      e.target.textContent = "Copied";
-      setTimeout(() => { e.target.textContent = "Copy"; }, 1500);
-    });
+    // Copy contract
+    const copyBtn = document.getElementById("copy-contract");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        const addr = (document.getElementById("contract-addr")?.textContent || "").trim();
+        if (navigator.clipboard && addr) navigator.clipboard.writeText(addr).catch(() => {});
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1500);
+      });
+    }
   </script>
-</body>
-</html>
