@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CocoroShiba News — news.cocoroshiba.com</title>
-  <meta name="description" content="Latest updates, verification notes, and community guides for CocoroShiba ($COCOROSHIBA) on BNB Smart Chain." />
-  <link rel="icon" href="banner.jpg" />
+  <title>CocoroShiba.News — Learn Crypto Safely</title>
+  <meta name="description" content="Web3 guides, DeFi basics, wallet security, and BNB Chain updates from CocoroShiba.News." />
+  <link rel="icon" href="Logo.jpeg" />
   <link rel="stylesheet" href="styles.css" />
 
   <!-- Google AdSense: ជំនួស ca-pub-XXXXXXXXXXXXXXXX ដោយ Publisher ID ពិតរបស់បង -->
@@ -13,39 +13,65 @@
      crossorigin="anonymous"></script>
 </head>
 <body>
+  <!-- Live Crypto Ticker Bar -->
+  <div class="ticker-bar" aria-label="Live crypto prices">
+    <div class="ticker-track" id="ticker-track">
+      <span>BTC Loading...</span>
+      <span>ETH Loading...</span>
+      <span>BNB Loading...</span>
+      <span>SOL Loading...</span>
+      <span>DOGE Loading...</span>
+      <span>SHIB Loading...</span>
+      <span>XRP Loading...</span>
+    </div>
+  </div>
+
+  <!-- Header -->
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="index.html">
-        <img src="banner.jpg" alt="CocoroShiba logo" class="brand-thumb" />
-        <span>news.cocoroshiba.com</span>
+        <img src="Logo.jpeg" alt="CocoroShiba logo" class="brand-logo" />
+        <span>CocoroShiba<span class="brand-dot">.News</span></span>
       </a>
-      <nav class="nav-links" aria-label="Official channels">
-        <a href="https://cocoroshiba.com" target="_blank" rel="noopener">cocoroshiba.com</a>
-        <a href="https://x.com/CocoroShibaCoin" target="_blank" rel="noopener">X</a>
-        <a href="https://t.me/RealCocoroShiba" target="_blank" rel="noopener">Telegram</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn-main" href="https://cocoroshiba.com" target="_blank" rel="noopener">Main Site →</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero-strip">
-      <h1>CocoroShiba ($COCOROSHIBA) News</h1>
-      <p>0% tax • Four.meme fair launch • BNB Smart Chain</p>
-      <div class="contract-bar">
-        <span>Contract:</span>
+    <!-- Hero Banner -->
+    <section class="hero-card">
+      <div class="hero-badge">Web3 Education &amp; BNB Chain Insights</div>
+      <h1>Learn Crypto Safely with <span>CocoroShiba News</span></h1>
+      <p>
+        Your simple, reliable hub for Web3 guides, DeFi basics, wallet security, and blockchain updates. Written for beginners and everyday crypto users.
+      </p>
+      <div class="contract-pill">
+        <span>$COCOROSHIBA Contract:</span>
         <code id="contract-addr">0xe13528fcccc3306d3accfef436236fe780ab4444</code>
         <button type="button" id="copy-contract">Copy</button>
       </div>
     </section>
 
-    <section>
-      <h2>Latest Articles</h2>
+    <!-- Dynamic Articles from posts.json -->
+    <section class="articles-section">
+      <div class="section-head">
+        <h2>Latest Articles &amp; Guides</h2>
+        <div class="social-links">
+          <a href="https://x.com/CocoroShibaCoin" target="_blank" rel="noopener">X</a>
+          <a href="https://t.me/RealCocoroShiba" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
       <div id="posts-list">Loading articles...</div>
     </section>
   </main>
 
   <footer>
-    <p>© 2027 CocoroShiba News. Informational only — not financial advice.</p>
+    <p>© 2027 CocoroShiba.News • <a href="privacy.html">Privacy</a> • <a href="disclaimer.html">Disclaimer</a></p>
   </footer>
 
   <script>
@@ -57,6 +83,7 @@
         .replace(/"/g, "&quot;");
     }
 
+    // Load articles from posts.json
     fetch("posts.json")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to load posts.json");
@@ -68,7 +95,6 @@
           list.innerHTML = "<p>No articles yet.</p>";
           return;
         }
-
         list.innerHTML = posts
           .map((post) => {
             const id = encodeURIComponent(post.id || "");
@@ -77,7 +103,6 @@
             const excerpt = escapeHtml(post.excerpt || "");
             const date = escapeHtml(post.date || "");
             const category = escapeHtml(post.category || "News");
-
             return `
               <a class="card" href="article.html?id=${id}">
                 <img src="${img}" alt="${title}" loading="lazy" />
@@ -94,13 +119,41 @@
           "<p>Unable to load articles right now. Please check posts.json.</p>";
       });
 
+    // Live ticker via CoinGecko (with fallback kept if offline)
+    fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin,solana,dogecoin,shiba-inu,ripple&vs_currencies=usd&include_24hr_change=true")
+      .then((r) => r.json())
+      .then((d) => {
+        const coins = [
+          ["BTC", d.bitcoin],
+          ["ETH", d.ethereum],
+          ["BNB", d.binancecoin],
+          ["SOL", d.solana],
+          ["DOGE", d.dogecoin],
+          ["SHIB", d["shiba-inu"]],
+          ["XRP", d.ripple]
+        ];
+        const html = coins
+          .filter(([, v]) => v && typeof v.usd === "number")
+          .map(([sym, v]) => {
+            const chg = Number(v.usd_24h_change || 0);
+            const cls = chg >= 0 ? "up" : "down";
+            const sign = chg >= 0 ? "▲" : "▼";
+            const price = v.usd < 0.01 ? v.usd.toFixed(6) : v.usd.toLocaleString(undefined, { maximumFractionDigits: 2 });
+            return `<span><strong>${sym}</strong> $${price} <em class="${cls}">${sign} ${Math.abs(chg).toFixed(2)}%</em></span>`;
+          })
+          .join("");
+        if (html) {
+          document.getElementById("ticker-track").innerHTML = html + html;
+        }
+      })
+      .catch(() => {});
+
+    // Copy contract
     document.getElementById("copy-contract").addEventListener("click", (e) => {
       const addr = document.getElementById("contract-addr").textContent.trim();
       navigator.clipboard?.writeText(addr);
       e.target.textContent = "Copied";
-      setTimeout(() => {
-        e.target.textContent = "Copy";
-      }, 1500);
+      setTimeout(() => { e.target.textContent = "Copy"; }, 1500);
     });
   </script>
 </body>
