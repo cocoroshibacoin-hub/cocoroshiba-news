@@ -6,14 +6,174 @@
   <title>CocoroShiba.News — Learn Crypto Safely</title>
   <meta name="description" content="Web3 guides, DeFi basics, wallet security, and BNB Chain updates from CocoroShiba.News." />
   <link rel="icon" href="Logo.jpeg" />
-  <link rel="stylesheet" href="styles.css" />
 
-  <!-- Google AdSense: ជំនួស ca-pub-XXXXXXXXXXXXXXXX ដោយ Publisher ID ពិតរបស់បង -->
+  <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
      crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg: #fbf7f4;
+      --surface: #ffffff;
+      --gold: #c79a1e;
+      --ink: #18181b;
+      --muted: #52525b;
+      --border: #eadfd6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .ticker-bar {
+      background: #fffdf9;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.85rem;
+    }
+    .ticker-track { display: inline-flex; gap: 24px; padding: 8px 16px; }
+    .ticker-track .up { color: #15803d; font-style: normal; }
+    .ticker-track .down { color: #b91c1c; font-style: normal; }
+    .site-header {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .brand-dot { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; }
+    .nav-links a.btn-main {
+      background: #fff5f7;
+      border: 1px solid #f2d5dc;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 10px;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 18px 56px; }
+    .hero-card {
+      background: linear-gradient(135deg, #fff8f8 0%, #fffaf2 55%, #fdf2f6 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 22px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #fff0f3;
+      color: #b45309;
+      border: 1px solid #f5d0da;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero-card h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 3.5vw, 2.5rem); }
+    .hero-card h1 span { color: var(--gold); }
+    .hero-card p { max-width: 660px; margin: 0 auto 18px; color: var(--muted); }
+    .contract-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+    .contract-pill code { word-break: break-all; }
+    .contract-pill button {
+      background: var(--gold);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .articles-section { margin-top: 32px; }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-left: 4px solid var(--gold);
+      padding-left: 12px;
+      margin-bottom: 18px;
+    }
+    .section-head h2 { margin: 0; font-size: 1.3rem; }
+    .social-links { display: flex; gap: 12px; }
+    .social-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    #posts-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .card img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+    .card h3 { margin: 12px 0 6px; font-size: 1.05rem; }
+    .card p { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
+    .card small { margin-top: auto; color: var(--muted); }
+    footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--ink); text-decoration: none; }
+  </style>
 </head>
 <body>
-  <!-- Live Crypto Ticker Bar -->
   <div class="ticker-bar" aria-label="Live crypto prices">
     <div class="ticker-track" id="ticker-track">
       <span>BTC Loading...</span>
@@ -26,7 +186,6 @@
     </div>
   </div>
 
-  <!-- Header -->
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="index.html">
@@ -43,7 +202,6 @@
   </header>
 
   <main>
-    <!-- Hero Banner -->
     <section class="hero-card">
       <div class="hero-badge">Web3 Education &amp; BNB Chain Insights</div>
       <h1>Learn Crypto Safely with <span>CocoroShiba News</span></h1>
@@ -57,7 +215,6 @@
       </div>
     </section>
 
-    <!-- Dynamic Articles from posts.json -->
     <section class="articles-section">
       <div class="section-head">
         <h2>Latest Articles &amp; Guides</h2>
@@ -83,7 +240,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Load articles from posts.json
     fetch("posts.json")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to load posts.json");
@@ -119,7 +275,6 @@
           "<p>Unable to load articles right now. Please check posts.json.</p>";
       });
 
-    // Live ticker via CoinGecko (with fallback kept if offline)
     fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin,solana,dogecoin,shiba-inu,ripple&vs_currencies=usd&include_24hr_change=true")
       .then((r) => r.json())
       .then((d) => {
@@ -142,13 +297,10 @@
             return `<span><strong>${sym}</strong> $${price} <em class="${cls}">${sign} ${Math.abs(chg).toFixed(2)}%</em></span>`;
           })
           .join("");
-        if (html) {
-          document.getElementById("ticker-track").innerHTML = html + html;
-        }
+        if (html) document.getElementById("ticker-track").innerHTML = html + html;
       })
       .catch(() => {});
 
-    // Copy contract
     document.getElementById("copy-contract").addEventListener("click", (e) => {
       const addr = document.getElementById("contract-addr").textContent.trim();
       navigator.clipboard?.writeText(addr);
