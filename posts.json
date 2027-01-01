@@ -1,28 +1,262 @@
 [
   {
-    "id": "bscscan-verified-pancakeswap-path",
-    "title": "CocoroShiba ($COCOROSHIBA): BscScan Verification & PancakeSwap Graduation Path",
-    "date": "2027-01-01",
+    "id": "cocoroshiba-bscscan-verification-overview",
+    "title": "CocoroShiba ($COCOROSHIBA): Official BscScan Verification & Contract Guide",
+    "date": "2027-01-02",
     "category": "Updates & Verification",
     "image": "Logo.jpeg",
-    "excerpt": "Live BscScan verification, zero paid shills, 0% tax, and what to watch toward PancakeSwap LP burning.",
+    "excerpt": "Verify 0xe13528fcccc3306d3accfef436236fe780ab4444 on BscScan, review 0% tax, and confirm official links.",
     "paragraphs": [
-      "Verification matters more than noise. CocoroShiba ($COCOROSHIBA) has completed BscScan token info and logo verification, giving holders a direct place to check contract details on BNB Smart Chain.",
-      "The project keeps a fair launch setup on Four.meme with 1,000,000,000 total supply, 0% tax, no paid promotional teams, and a long-term goal of graduating to PancakeSwap with burned LP.",
-      "Contract: 0xe13528fcccc3306d3accfef436236fe780ab4444. Official channels: cocoroshiba.com, X (@CocoroShibaCoin), and Telegram (t.me/RealCocoroShiba)."
+      "CocoroShiba ($COCOROSHIBA) has completed BscScan token info and logo verification, allowing holders to inspect on-chain details directly on BNB Smart Chain.",
+      "The token launched fairly on Four.meme with 1,000,000,000 total supply, 0% tax, no paid shill teams, and a long-term goal toward PancakeSwap graduation with burned LP.",
+      "Always verify contract 0xe13528fcccc3306d3accfef436236fe780ab4444 via cocoroshiba.com, X (@CocoroShibaCoin), or Telegram (t.me/RealCocoroShiba)."
     ]
   },
   {
-    "id": "cocoroshiba-community-2027",
-    "title": "CocoroShiba ($COCOROSHIBA): Organic Community Growth on BNB Smart Chain",
-    "date": "2027-01-01",
+    "id": "metamask-setup-for-cocoroshiba",
+    "title": "How to Create a MetaMask Wallet to Buy $COCOROSHIBA Safely",
+    "date": "2027-01-02",
+    "category": "Wallet Setup",
+    "image": "banner.jpg",
+    "excerpt": "Step-by-step MetaMask installation, 12-word recovery phrase safety, and BNB Smart Chain preparation.",
+    "paragraphs": [
+      "Download MetaMask only from its official website or verified app store, then select Create a new wallet and set a strong password.",
+      "Write down your Secret Recovery Phrase on paper and store it offline—never screenshot it or share it with anyone claiming to be support.",
+      "Once your wallet is ready, switch to BNB Smart Chain and fund a small amount of BNB for gas and swaps."
+    ]
+  },
+  {
+    "id": "import-cocoroshiba-contract-metamask",
+    "title": "How to Import $COCOROSHIBA into MetaMask Using the Contract Address",
+    "date": "2027-01-02",
+    "category": "Wallet Setup",
+    "image": "Logo.jpeg",
+    "excerpt": "Add custom token 0xe13528fcccc3306d3accfef436236fe780ab4444 on BNB Smart Chain without ticker confusion.",
+    "paragraphs": [
+      "Open MetaMask on BNB Smart Chain, go to Import tokens, and paste 0xe13528fcccc3306d3accfef436236fe780ab4444 into the contract field.",
+      "Confirm that the symbol displays $COCOROSHIBA and decimals match the chain record before completing the import.",
+      "Double-check the first and last characters of the address against cocoroshiba.com to avoid lookalike tokens."
+    ]
+  },
+  {
+    "id": "dextools-listing-announcement",
+    "title": "Market Announcement: CocoroShiba ($COCOROSHIBA) Listed on DEXTools",
+    "date": "2027-01-02",
+    "category": "Market Listings",
+    "image": "banner.jpg",
+    "excerpt": "Track live pairs, liquidity snapshots, and holder activity for $COCOROSHIBA on DEXTools.",
+    "paragraphs": [
+      "CocoroShiba ($COCOROSHIBA) is now tracked on DEXTools, giving community members another dashboard to monitor BNB Smart Chain activity.",
+      "When opening any pair page, verify contract 0xe13528fcccc3306d3accfef436236fe780ab4444 and check pool depth before making decisions.",
+      "Listings improve visibility, while organic participation and 0% tax structure remain the core foundation."
+    ]
+  },
+  {
+    "id": "defined-fi-listing-announcement",
+    "title": "Market Announcement: $COCOROSHIBA Appears on Defined.fi Analytics",
+    "date": "2027-01-02",
+    "category": "Market Listings",
+    "image": "Logo.jpeg",
+    "excerpt": "Explore chart telemetry, token metadata, and BNB Chain routing details on Defined.fi.",
+    "paragraphs": [
+      "Defined.fi now indexes CocoroShiba ($COCOROSHIBA) for users who prefer multi-chain analytics and fast contract lookups.",
+      "Confirm the BNB Smart Chain deployment under 0xe13528fcccc3306d3accfef436236fe780ab4444 and cross-check official links.",
+      "Combine chart tools with basic risk management rather than chasing short-term candles."
+    ]
+  },
+  {
+    "id": "ave-ai-listing-announcement",
+    "title": "Market Announcement: CocoroShiba ($COCOROSHIBA) Live on Ave.ai",
+    "date": "2027-01-02",
+    "category": "Market Listings",
+    "image": "banner.jpg",
+    "excerpt": "Mobile-friendly tracking for $COCOROSHIBA on Ave.ai with contract verification reminders.",
+    "paragraphs": [
+      "Ave.ai adds another discovery surface for CocoroShiba ($COCOROSHIBA) across mobile-focused Web3 traders.",
+      "Always search by the exact contract 0xe13528fcccc3306d3accfef436236fe780ab4444 instead of relying on name searches alone.",
+      "Official updates continue on X (@CocoroShibaCoin), Telegram (t.me/RealCocoroShiba), and news.cocoroshiba.com."
+    ]
+  },
+  {
+    "id": "coinmun-listing-announcement",
+    "title": "Market Announcement: $COCOROSHIBA Featured on CoinMun",
+    "date": "2027-01-02",
+    "category": "Market Listings",
+    "image": "Logo.jpeg",
+    "excerpt": "Community discovery listing for CocoroShiba on CoinMun with transparent 0% tax details.",
+    "paragraphs": [
+      "CocoroShiba ($COCOROSHIBA) has been listed on CoinMun to broaden independent discovery for BNB Chain participants.",
+      "The project maintains a 1,000,000,000 supply launched via Four.meme with zero paid promotional teams.",
+      "Verify contract 0xe13528fcccc3306d3accfef436236fe780ab4444 before connecting any wallet."
+    ]
+  },
+  {
+    "id": "coinmooner-listing-announcement",
+    "title": "Market Announcement: CocoroShiba ($COCOROSHIBA) Listed on CoinMooner",
+    "date": "2027-01-02",
+    "category": "Market Listings",
+    "image": "banner.jpg",
+    "excerpt": "Tracker visibility on CoinMooner for holders following CocoroShiba's organic roadmap.",
+    "paragraphs": [
+      "CoinMooner now features CocoroShiba ($COCOROSHIBA), expanding reference pages for newcomers researching the token.",
+      "Review project links at cocoroshiba.com and verify the contract 0xe13528fcccc3306d3accfef436236fe780ab4444 on BscScan.",
+      "Organic community growth remains the priority ahead of PancakeSwap graduation goals."
+    ]
+  },
+  {
+    "id": "okx-wallet-tracking-announcement",
+    "title": "Market Announcement: Tracking $COCOROSHIBA in OKX Wallet",
+    "date": "2027-01-02",
+    "category": "Wallet & Market",
+    "image": "Logo.jpeg",
+    "excerpt": "How holders monitor BNB Smart Chain activity and official contract details inside OKX Wallet.",
+    "paragraphs": [
+      "OKX Wallet tracking gives another convenient interface for checking CocoroShiba ($COCOROSHIBA) balances and network activity.",
+      "Ensure BNB Smart Chain is selected and verify 0xe13528fcccc3306d3accfef436236fe780ab4444 before approving transactions.",
+      "Never sign unfamiliar approvals from unsolicited DMs or third-party popups."
+    ]
+  },
+  {
+    "id": "bitget-wallet-announcement",
+    "title": "Market Announcement: CocoroShiba ($COCOROSHIBA) on Bitget Wallet",
+    "date": "2027-01-02",
+    "category": "Wallet & Market",
+    "image": "banner.jpg",
+    "excerpt": "Mobile Web3 discovery on Bitget Wallet with security checks for $COCOROSHIBA holders.",
+    "paragraphs": [
+      "Bitget Wallet expands mobile access for users tracking CocoroShiba ($COCOROSHIBA) on BNB Smart Chain.",
+      "Confirm the token contract 0xe13528fcccc3306d3accfef436236fe780ab4444 and keep gas fees in BNB ready for on-chain actions.",
+      "Cross-check announcements on X (@CocoroShibaCoin) and Telegram (t.me/RealCocoroShiba)."
+    ]
+  },
+  {
+    "id": "funding-metamask-with-bnb-for-swaps",
+    "title": "Funding MetaMask with BNB for $COCOROSHIBA Gas & Swaps",
+    "date": "2027-01-02",
+    "category": "Wallet Setup",
+    "image": "Logo.jpeg",
+    "excerpt": "Test with a small BNB transfer first and confirm BEP-20 network selection.",
+    "paragraphs": [
+      "Every transaction on BNB Smart Chain requires native BNB for gas fees. Always verify BEP-20 network selection before withdrawing from an exchange.",
+      "Send a small test transfer first to confirm your MetaMask address is accurate before moving larger balances.",
+      "Keep a reserve of BNB so approvals and swaps do not stall mid-flow."
+    ]
+  },
+  {
+    "id": "zero-tax-explained-for-buyers",
+    "title": "What 0% Tax Means for $COCOROSHIBA Holders",
+    "date": "2027-01-02",
+    "category": "Tokenomics",
+    "image": "banner.jpg",
+    "excerpt": "Understanding transfer mechanics, network gas vs. token tax, and 1B supply basics.",
+    "paragraphs": [
+      "CocoroShiba ($COCOROSHIBA) is structured with 0% tax, meaning the contract does not impose buy or sell transfer taxes on top of standard BNB Chain gas.",
+      "Always separate network fees paid to validators from slippage settings on decentralized venues.",
+      "Verify contract 0xe13528fcccc3306d3accfef436236fe780ab4444 on BscScan for transparent inspection."
+    ]
+  },
+  {
+    "id": "four-meme-launch-to-pancakeswap-goal",
+    "title": "From Four.meme Launch to PancakeSwap: $COCOROSHIBA Roadmap Notes",
+    "date": "2027-01-02",
+    "category": "Project Vision",
+    "image": "Logo.jpeg",
+    "excerpt": "How fair launch mechanics, organic volume, and burned-LP goals fit together.",
+    "paragraphs": [
+      "CocoroShiba ($COCOROSHIBA) started on Four.meme with 1,000,000,000 total supply and an emphasis on independent community building.",
+      "The long-term milestone remains graduating to PancakeSwap with burned liquidity, subject to real market demand.",
+      "Follow verified updates at cocoroshiba.com rather than unconfirmed rumors."
+    ]
+  },
+  {
+    "id": "comparing-tracker-dashboards-safely",
+    "title": "DEXTools, Defined.fi, and Ave.ai: Reading Trackers Without FOMO",
+    "date": "2027-01-02",
+    "category": "Market Listings",
+    "image": "banner.jpg",
+    "excerpt": "Why cross-checking multiple analytics tools helps prevent fake-pair mistakes.",
+    "paragraphs": [
+      "Different trackers update charts and liquidity metrics at slightly different intervals. Comparing DEXTools, Defined.fi, and Ave.ai helps spot anomalies.",
+      "Always anchor your search on 0xe13528fcccc3306d3accfef436236fe780ab4444 so you never interact with copycat deployments.",
+      "Patience and position sizing matter more than reacting to a single green candle."
+    ]
+  },
+  {
+    "id": "community-directories-coinmun-coinmooner",
+    "title": "Why CoinMun & CoinMooner Matter for Early Memecoin Discovery",
+    "date": "2027-01-02",
+    "category": "Market Listings",
+    "image": "Logo.jpeg",
+    "excerpt": "Building organic indexation across community vote and listing boards.",
+    "paragraphs": [
+      "Directories like CoinMun and CoinMooner help index CocoroShiba ($COCOROSHIBA) for users browsing new BNB Smart Chain entries.",
+      "Independent listings work best when paired with accurate contract records and consistent community moderation.",
+      "Confirm official channels in Telegram (t.me/RealCocoroShiba) and X (@CocoroShibaCoin)."
+    ]
+  },
+  {
+    "id": "metamask-vs-mobile-wallets-checklist",
+    "title": "Using MetaMask Alongside OKX Wallet & Bitget Wallet",
+    "date": "2027-01-02",
+    "category": "Security",
+    "image": "banner.jpg",
+    "excerpt": "Practical habits for separating daily browsing wallets from long-term holdings.",
+    "paragraphs": [
+      "Many Web3 users pair MetaMask with mobile wallets such as OKX Wallet or Bitget Wallet to inspect balances and test dApps.",
+      "Keep seed phrases strictly isolated—never import your main vault phrase into untrusted extensions.",
+      "Revoke unused token approvals periodically on BscScan."
+    ]
+  },
+  {
+    "id": "bscscan-read-guide-for-beginners",
+    "title": "BscScan Basics: Checking Holders, Transfers & Token Info",
+    "date": "2027-01-02",
+    "category": "Updates & Verification",
+    "image": "Logo.jpeg",
+    "excerpt": "A beginner walkthrough of contract verification for 0xe13528fcccc3306d3accfef436236fe780ab4444.",
+    "paragraphs": [
+      "Block explorers are the source of truth on BNB Smart Chain. Open BscScan and search 0xe13528fcccc3306d3accfef436236fe780ab4444 to view verified metadata.",
+      "Inspect recent transfers and holder distribution to understand real activity rather than screenshots.",
+      "Bookmark official verification links from cocoroshiba.com."
+    ]
+  },
+  {
+    "id": "avoiding-fake-cocoroshiba-links",
+    "title": "Anti-Scam Guide: Verifying Official $COCOROSHIBA Channels",
+    "date": "2027-01-02",
+    "category": "Security",
+    "image": "banner.jpg",
+    "excerpt": "Spot impersonators on X, Telegram, and search ads before connecting MetaMask.",
+    "paragraphs": [
+      "Popular tickers attract spoofed accounts and clone contracts. Always verify @CocoroShibaCoin on X and t.me/RealCocoroShiba on Telegram.",
+      "Confirm the contract remains 0xe13528fcccc3306d3accfef436236fe780ab4444 before any swap or approval.",
+      "Remember that official team members will never DM you asking for recovery phrases or paid promo fees."
+    ]
+  },
+  {
+    "id": "organic-growth-no-paid-shills",
+    "title": "Why CocoroShiba Sticks to Organic Growth Over Paid Shills",
+    "date": "2027-01-02",
+    "category": "Project Vision",
+    "image": "Logo.jpeg",
+    "excerpt": "Sustainable community culture across BNB Chain trackers and social channels.",
+    "paragraphs": [
+      "Paid shill campaigns often bring mercenary volume that disappears overnight. CocoroShiba ($COCOROSHIBA) prioritizes authentic holders and clear documentation.",
+      "Listings on DEXTools, Defined.fi, Ave.ai, CoinMun, CoinMooner, BscScan, OKX Wallet, and Bitget Wallet support transparency without replacing due diligence.",
+      "Share educational guides from news.cocoroshiba.com to help newcomers learn safely."
+    ]
+  },
+  {
+    "id": "new-holder-starter-checklist-2027",
+    "title": "2027 Starter Checklist for New $COCOROSHIBA Community Members",
+    "date": "2027-01-02",
     "category": "BNB Chain & Community",
     "image": "banner.jpg",
-    "excerpt": "1B total supply, 0% tax, Four.meme launch overview, and safety checks before interacting.",
+    "excerpt": "Wallet setup, BscScan check, tracker bookmarks, and responsible risk habits in one place.",
     "paragraphs": [
-      "In fast-moving memecoin markets, short-term hype often overshadows basic verification. For CocoroShiba ($COCOROSHIBA), the focus stays on clear documentation, organic community participation, and checking on-chain details directly.",
-      "$COCOROSHIBA launched on BNB Smart Chain via Four.meme with 1,000,000,000 total supply, 0% tax, and contract 0xe13528fcccc3306d3accfef436236fe780ab4444.",
-      "Always verify official links (cocoroshiba.com, X @CocoroShibaCoin, Telegram t.me/RealCocoroShiba) and manage personal risk."
+      "Start by creating and backing up MetaMask, then verify 0xe13528fcccc3306d3accfef436236fe780ab4444 on BscScan.",
+      "Bookmark cocoroshiba.com, news.cocoroshiba.com, and your preferred trackers (DEXTools, Defined.fi, Ave.ai, CoinMun, CoinMooner).",
+      "Only commit funds you can afford to hold through volatility, and stay active with the community."
     ]
   }
 ]
