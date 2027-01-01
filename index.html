@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CocoroShiba News & Web3 Academy | Crypto Guides & Market Updates</title>
+    <meta name="description" content="Learn Web3, BNB Chain guides, crypto security tips, and daily blockchain news on CocoroShiba News.">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --card-bg: #141414;
+            --gold: #f5b942;
+            --gold-hover: #ffd166;
+            --text-white: #f5f5f5;
+            --text-gray: #a0a0a0;
+            --border: #262626;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+        /* Header & Navbar */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+        .logo span {
+            color: var(--text-white);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+        nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        nav a:hover, nav a.active {
+            color: var(--gold);
+        }
+        /* Hero Section */
+        .hero {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            background: linear-gradient(145deg, #161616, #0d0d0d);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-white);
+        }
+        .hero h1 span {
+            color: var(--gold);
+        }
+        .hero p {
+            color: var(--text-gray);
+            max-width: 650px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.05rem;
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(245, 185, 66, 0.12);
+            color: var(--gold);
+            border: 1px solid rgba(245, 185, 66, 0.3);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        /* Articles Grid */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto 4rem;
+            padding: 0 1.5rem;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--gold);
+            padding-left: 0.8rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.2s, border-color 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+        .card-tag {
+            font-size: 0.75rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.7rem;
+            color: var(--text-white);
+        }
+        .card p {
+            color: var(--text-gray);
+            font-size: 0.92rem;
+            margin-bottom: 1.2rem;
+        }
+        .read-more {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .read-more:hover {
+            color: var(--gold-hover);
+            text-decoration: underline;
+        }
+        /* Footer */
+        footer {
+            background: #050505;
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+        .copyright {
+            color: #666;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">CocoroShiba<span>.News</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="https://cocoroshiba.com" target="_blank">Main Site</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="badge">Web3 Education & BNB Chain Insights</div>
+        <h1>Learn Crypto Safely with <span>CocoroShiba News</span></h1>
+        <p>Your simple, reliable hub for Web3 guides, DeFi basics, wallet security, and blockchain updates. Written for beginners and everyday crypto users.</p>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Latest Articles & Guides</h2>
+        <div class="grid">
+            <article class="card">
+                <div>
+                    <div class="card-tag">Beginner Guide</div>
+                    <h3>What Is BNB Smart Chain (BSC) and How Does It Work?</h3>
+                    <p>A simple breakdown of BNB Smart Chain, low gas fees, fast transactions, and why so many Web3 projects launch on it.</p>
+                </div>
+                <a href="article-1.html" class="read-more">Read Article &rarr;</a>
+            </article>
+
+            <article class="card">
+                <div>
+                    <div class="card-tag">Security</div>
+                    <h3>5 Essential Rules to Protect Your Crypto Wallet from Scams</h3>
+                    <p>Learn how to keep your seed phrase safe, spot fake links, and avoid phishing attacks in Telegram and X.</p>
+                </div>
+                <a href="article-2.html" class="read-more">Read Article &rarr;</a>
+            </article>
+
+            <article class="card">
+                <div>
+                    <div class="card-tag">DeFi Basics</div>
+                    <h3>What Are Slippage, Gas Fees, and Liquidity Pools?</h3>
+                    <p>Before making your first swap on a decentralized exchange (DEX), understand these three core trading concepts.</p>
+                </div>
+                <a href="article-3.html" class="read-more">Read Article &rarr;</a>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="disclaimer.html">Disclaimer</a>
+        </div>
+        <p class="copyright">&copy; 2027 CocoroShiba News (news.cocoroshiba.com). All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
