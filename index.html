@@ -49,10 +49,10 @@
       will-change: transform;
     }
     .ticker-bar:hover .ticker-track { animation-play-state: paused; }
-    .ticker-track span { display: inline-flex; align-items: center; gap: 5px; }
+    .ticker-track span { display: inline-flex; align-items: center; gap: 6px; }
     .ticker-ico {
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
@@ -107,27 +107,41 @@
     }
 
     main { max-width: 1120px; margin: 0 auto; padding: 24px 18px 56px; }
+
+    /* Hero Card (ផ្កាឈូក-ក្រែម-មាស ដូចមុន) */
     .hero-card {
-      background: linear-gradient(135deg, #fff8f8 0%, #fffaf2 55%, #fdf2f6 100%);
-      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at top right, rgba(244, 182, 198, 0.32), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.14), transparent 45%),
+        linear-gradient(135deg, #fff7f8 0%, #fffaf4 55%, #fdf1f5 100%);
+      border: 1px solid #f0d7de;
       border-radius: 22px;
-      padding: 36px 22px;
+      padding: 40px 24px;
       text-align: center;
+      box-shadow: 0 12px 28px rgba(24, 24, 27, 0.05);
     }
     .hero-badge {
       display: inline-block;
-      background: #fff0f3;
-      color: #b45309;
-      border: 1px solid #f5d0da;
+      background: #fff1f4;
+      color: #a16207;
+      border: 1px solid #f4cfd9;
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .hero-card h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 3.5vw, 2.5rem); }
+    .hero-card h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3.6vw, 2.55rem);
+      color: #18181b;
+    }
     .hero-card h1 span { color: var(--gold); }
-    .hero-card p { max-width: 660px; margin: 0 auto 18px; color: var(--muted); }
+    .hero-card p {
+      max-width: 660px;
+      margin: 0 auto 20px;
+      color: var(--muted);
+    }
     .contract-pill {
       display: inline-flex;
       align-items: center;
@@ -135,18 +149,19 @@
       flex-wrap: wrap;
       justify-content: center;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid #ead8de;
       padding: 8px 12px;
       border-radius: 12px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      box-shadow: 0 4px 12px rgba(24, 24, 27, 0.03);
     }
-    .contract-pill code { word-break: break-all; }
+    .contract-pill code { word-break: break-all; color: var(--ink); }
     .contract-pill button {
       background: var(--gold);
-      color: #fff;
+      color: #ffffff;
       border: 0;
       border-radius: 8px;
-      padding: 5px 11px;
+      padding: 5px 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -202,16 +217,7 @@
 </head>
 <body>
   <div class="ticker-bar" aria-label="Live crypto prices">
-    <div class="ticker-track" id="ticker-track">
-      <span><img class="ticker-ico" src="Logo.jpeg" alt="" /><strong>COCOROSHIBA</strong> 0% Tax</span>
-      <span><strong>BTC</strong> Live</span>
-      <span><strong>ETH</strong> Live</span>
-      <span><strong>BNB</strong> Live</span>
-      <span><strong>SOL</strong> Live</span>
-      <span><strong>DOGE</strong> Live</span>
-      <span><strong>SHIB</strong> Live</span>
-      <span><strong>XRP</strong> Live</span>
-    </div>
+    <div class="ticker-track" id="ticker-track"></div>
   </div>
 
   <header class="site-header">
@@ -260,6 +266,17 @@
   </footer>
 
   <script>
+    const COIN_META = [
+      { id: "cocoroshiba", sym: "COCOROSHIBA", img: "Logo.jpeg", staticLabel: "0% Tax" },
+      { id: "bitcoin", sym: "BTC", img: "https://assets.coingecko.com/coins/images/1/small/bitcoin.png" },
+      { id: "ethereum", sym: "ETH", img: "https://assets.coingecko.com/coins/images/279/small/ethereum.png" },
+      { id: "binancecoin", sym: "BNB", img: "https://assets.coingecko.com/coins/images/825/small/bnb-icon2_2x.png" },
+      { id: "solana", sym: "SOL", img: "https://assets.coingecko.com/coins/images/4128/small/solana.png" },
+      { id: "dogecoin", sym: "DOGE", img: "https://assets.coingecko.com/coins/images/5/small/dogecoin.png" },
+      { id: "shiba-inu", sym: "SHIB", img: "https://assets.coingecko.com/coins/images/11939/small/shiba.png" },
+      { id: "ripple", sym: "XRP", img: "https://assets.coingecko.com/coins/images/44/small/xrp-symbol-white-128.png" }
+    ];
+
     const FALLBACK_POSTS = [
       {
         id: "bscscan-verified-pancakeswap-path",
@@ -287,6 +304,31 @@
         .replace(/"/g, "&quot;");
     }
 
+    function renderTicker(priceData) {
+      const tickerEl = document.getElementById("ticker-track");
+      if (!tickerEl) return;
+
+      const itemsHtml = COIN_META.map((coin) => {
+        const ico = `<img class="ticker-ico" src="${escapeHtml(coin.img)}" alt="${escapeHtml(coin.sym)}" onerror="this.src='Logo.jpeg'" />`;
+        if (coin.staticLabel) {
+          return `<span>${ico}<strong>${escapeHtml(coin.sym)}</strong> ${escapeHtml(coin.staticLabel)}</span>`;
+        }
+        const entry = priceData && priceData[coin.id];
+        if (!entry || typeof entry.usd !== "number") {
+          return `<span>${ico}<strong>${escapeHtml(coin.sym)}</strong> Live</span>`;
+        }
+        const chg = Number(entry.usd_24h_change || 0);
+        const cls = chg >= 0 ? "up" : "down";
+        const sign = chg >= 0 ? "▲" : "▼";
+        const price = entry.usd < 0.01
+          ? entry.usd.toFixed(6)
+          : entry.usd.toLocaleString(undefined, { maximumFractionDigits: 2 });
+        return `<span>${ico}<strong>${escapeHtml(coin.sym)}</strong> $${price} <em class="${cls}">${sign} ${Math.abs(chg).toFixed(2)}%</em></span>`;
+      }).join("");
+
+      tickerEl.innerHTML = itemsHtml + itemsHtml;
+    }
+
     function renderPosts(posts) {
       const list = document.getElementById("posts-list");
       if (!list) return;
@@ -309,6 +351,7 @@
       }).join("");
     }
 
+    renderTicker(null);
     renderPosts(FALLBACK_POSTS);
 
     fetch("./posts.json?t=" + Date.now())
@@ -316,31 +359,10 @@
       .then((data) => { if (Array.isArray(data) && data.length) renderPosts(data); })
       .catch(() => {});
 
-    const tickerEl = document.getElementById("ticker-track");
-    const baseTicker = tickerEl ? tickerEl.innerHTML : "";
-    if (tickerEl && baseTicker) tickerEl.innerHTML = baseTicker + baseTicker;
-
-    fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin,solana,dogecoin,shiba-inu,ripple&vs_currencies=usd&include_24hr_change=true")
+    const ids = COIN_META.filter((c) => !c.staticLabel).map((c) => c.id).join(",");
+    fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (!d || !tickerEl) return;
-        const coins = [
-          ["BTC", d.bitcoin], ["ETH", d.ethereum], ["BNB", d.binancecoin],
-          ["SOL", d.solana], ["DOGE", d.dogecoin], ["SHIB", d["shiba-inu"]], ["XRP", d.ripple]
-        ];
-        const html = coins.filter(([, v]) => v && typeof v.usd === "number").map(([sym, v]) => {
-          const chg = Number(v.usd_24h_change || 0);
-          const cls = chg >= 0 ? "up" : "down";
-          const sign = chg >= 0 ? "▲" : "▼";
-          const price = v.usd < 0.01 ? v.usd.toFixed(6) : v.usd.toLocaleString(undefined, { maximumFractionDigits: 2 });
-          return `<span><strong>${sym}</strong> $${price} <em class="${cls}">${sign} ${Math.abs(chg).toFixed(2)}%</em></span>`;
-        }).join("");
-        if (html) {
-          const brandTag = `<span><img class="ticker-ico" src="Logo.jpeg" alt="" /><strong>COCOROSHIBA</strong> 0% Tax</span>`;
-          const full = brandTag + html;
-          tickerEl.innerHTML = full + full;
-        }
-      })
+      .then((d) => { if (d) renderTicker(d); })
       .catch(() => {});
 
     const copyBtn = document.getElementById("copy-contract");
