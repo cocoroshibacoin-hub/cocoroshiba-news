@@ -55,6 +55,7 @@
       height: 16px;
       border-radius: 50%;
       object-fit: cover;
+      border: 1px solid rgba(199, 154, 30, 0.45);
       flex-shrink: 0;
     }
     .ticker-track .up { color: #15803d; font-style: normal; }
@@ -108,12 +109,13 @@
 
     main { max-width: 1120px; margin: 0 auto; padding: 24px 18px 56px; }
 
-    /* Hero Card (ផ្កាឈូក-ក្រែម-មាស ដូចមុន) */
+    /* Hero Card មាន banner.jpg ជាផ្ទៃខាងក្រោយ + ស្រទាប់ស្រាលឱ្យអក្សរច្បាស់ */
     .hero-card {
+      position: relative;
+      overflow: hidden;
       background:
-        radial-gradient(circle at top right, rgba(244, 182, 198, 0.32), transparent 45%),
-        radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.14), transparent 45%),
-        linear-gradient(135deg, #fff7f8 0%, #fffaf4 55%, #fdf1f5 100%);
+        linear-gradient(135deg, rgba(255, 247, 248, 0.90) 0%, rgba(255, 250, 244, 0.88) 55%, rgba(253, 241, 245, 0.92) 100%),
+        url("banner.jpg") center / cover no-repeat;
       border: 1px solid #f0d7de;
       border-radius: 22px;
       padding: 40px 24px;
@@ -268,13 +270,13 @@
   <script>
     const COIN_META = [
       { id: "cocoroshiba", sym: "COCOROSHIBA", img: "Logo.jpeg", staticLabel: "0% Tax" },
-      { id: "bitcoin", sym: "BTC", img: "https://assets.coingecko.com/coins/images/1/small/bitcoin.png" },
-      { id: "ethereum", sym: "ETH", img: "https://assets.coingecko.com/coins/images/279/small/ethereum.png" },
-      { id: "binancecoin", sym: "BNB", img: "https://assets.coingecko.com/coins/images/825/small/bnb-icon2_2x.png" },
-      { id: "solana", sym: "SOL", img: "https://assets.coingecko.com/coins/images/4128/small/solana.png" },
-      { id: "dogecoin", sym: "DOGE", img: "https://assets.coingecko.com/coins/images/5/small/dogecoin.png" },
-      { id: "shiba-inu", sym: "SHIB", img: "https://assets.coingecko.com/coins/images/11939/small/shiba.png" },
-      { id: "ripple", sym: "XRP", img: "https://assets.coingecko.com/coins/images/44/small/xrp-symbol-white-128.png" }
+      { id: "bitcoin", sym: "BTC", img: "Logo.jpeg" },
+      { id: "ethereum", sym: "ETH", img: "Logo.jpeg" },
+      { id: "binancecoin", sym: "BNB", img: "Logo.jpeg" },
+      { id: "solana", sym: "SOL", img: "Logo.jpeg" },
+      { id: "dogecoin", sym: "DOGE", img: "Logo.jpeg" },
+      { id: "shiba-inu", sym: "SHIB", img: "Logo.jpeg" },
+      { id: "ripple", sym: "XRP", img: "Logo.jpeg" }
     ];
 
     const FALLBACK_POSTS = [
