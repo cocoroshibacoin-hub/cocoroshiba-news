@@ -5,23 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CocoroShiba News — news.cocoroshiba.com</title>
   <meta name="description" content="Latest updates, verification notes, and community guides for CocoroShiba ($COCOROSHIBA) on BNB Smart Chain." />
+  <link rel="icon" href="banner.jpg" />
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Google AdSense: ជំនួស ca-pub-XXXXXXXXXXXXXXXX ដោយ Publisher ID ពិតរបស់បង -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+     crossorigin="anonymous"></script>
 </head>
 <body>
-  <header>
-    <a href="index.html">news.cocoroshiba.com</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="banner.jpg" alt="CocoroShiba logo" class="brand-thumb" />
+        <span>news.cocoroshiba.com</span>
+      </a>
+      <nav class="nav-links" aria-label="Official channels">
+        <a href="https://cocoroshiba.com" target="_blank" rel="noopener">cocoroshiba.com</a>
+        <a href="https://x.com/CocoroShibaCoin" target="_blank" rel="noopener">X</a>
+        <a href="https://t.me/RealCocoroShiba" target="_blank" rel="noopener">Telegram</a>
+      </nav>
+    </div>
   </header>
 
   <main>
+    <section class="hero-strip">
+      <h1>CocoroShiba ($COCOROSHIBA) News</h1>
+      <p>0% tax • Four.meme fair launch • BNB Smart Chain</p>
+      <div class="contract-bar">
+        <span>Contract:</span>
+        <code id="contract-addr">0xe13528fcccc3306d3accfef436236fe780ab4444</code>
+        <button type="button" id="copy-contract">Copy</button>
+      </div>
+    </section>
+
     <section>
-      <h1>Latest News</h1>
-      <!-- កន្លែងទទេសម្រាប់ឱ្យ JavaScript បង្កើត Card ស្វ័យប្រវត្តិ -->
+      <h2>Latest Articles</h2>
       <div id="posts-list">Loading articles...</div>
     </section>
   </main>
 
   <footer>
-    <p>© 2027 CocoroShiba News. All rights reserved.</p>
+    <p>© 2027 CocoroShiba News. Informational only — not financial advice.</p>
   </footer>
 
   <script>
@@ -40,7 +64,6 @@
       })
       .then((posts) => {
         const list = document.getElementById("posts-list");
-
         if (!Array.isArray(posts) || posts.length === 0) {
           list.innerHTML = "<p>No articles yet.</p>";
           return;
@@ -58,7 +81,7 @@
             return `
               <a class="card" href="article.html?id=${id}">
                 <img src="${img}" alt="${title}" loading="lazy" />
-                <h2>${title}</h2>
+                <h3>${title}</h3>
                 <p>${excerpt}</p>
                 <small>${date} • ${category}</small>
               </a>
@@ -70,6 +93,15 @@
         document.getElementById("posts-list").innerHTML =
           "<p>Unable to load articles right now. Please check posts.json.</p>";
       });
+
+    document.getElementById("copy-contract").addEventListener("click", (e) => {
+      const addr = document.getElementById("contract-addr").textContent.trim();
+      navigator.clipboard?.writeText(addr);
+      e.target.textContent = "Copied";
+      setTimeout(() => {
+        e.target.textContent = "Copy";
+      }, 1500);
+    });
   </script>
 </body>
 </html>
